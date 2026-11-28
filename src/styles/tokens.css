@@ -1,0 +1,80 @@
+/* ==========================================================================
+   AeroFill Design System — Tokens
+   Extracted from Figma Slides (OUwk5euRoudGWR8ymE1XEd)
+   ========================================================================== */
+
+:root {
+  /* Brand & Semantic Colors */
+  --color-primary: #30a8ff;
+  --color-primary-dark: #0077cc; /* WCAG AA accessible blue for small text on white */
+  --color-navy: #0b1f3a;
+  --color-orange: #ff7b42;
+  --color-cream: #fff6e0;
+  --color-bg: #ffffff;
+  --color-surface-muted: #e0e0e0;
+  --color-surface-bar: #d9d9d9;
+  --color-text: #111827;
+  --color-text-secondary: #374151;
+  --color-text-muted: #595959;
+  --color-white: #ffffff;
+  --color-border: #d1d5db;
+
+  /* Figma "Light slides" Variable Collection */
+  --figma-black: #000000;
+  --figma-white: #ffffff;
+  --figma-grey: #cfcfcf;
+  --figma-blue: #0c8ce9;
+  --figma-pale-blue: #667799;
+  --figma-orange: #de7d02;
+  --figma-persimmon: #f65009;
+  --figma-green: #198f51;
+  --figma-red: #e03e1a;
+  --figma-teal: #0887a0;
+  --figma-violet: #3d38f5;
+  --figma-purple: #8a38f5;
+  --figma-pink: #f316b0;
+  --figma-yellow: #f3c11b;
+
+  /* Typography Families */
+  --font-display: 'Anton SC', Impact, 'Arial Narrow', sans-serif;
+  --font-serif: 'Crimson Text', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Fluid Type Scale */
+  --text-hero: clamp(3.5rem, 8vw, 9.5rem);
+  --text-display-lg: clamp(2.75rem, 6.2vw, 7.5rem);
+  --text-display-md: clamp(2.25rem, 4.5vw, 5.25rem);
+  --text-display-sm: clamp(1.75rem, 3.2vw, 3.75rem);
+  --text-serif-lg: clamp(1.75rem, 3vw, 3.25rem);
+  --text-serif-md: clamp(1.25rem, 2vw, 2.25rem);
+  --text-serif-sm: clamp(1rem, 1.35vw, 1.5rem);
+  --text-body-lg: clamp(1.125rem, 1.6vw, 1.75rem);
+  --text-body-md: clamp(1rem, 1.25vw, 1.35rem);
+  --text-body-sm: clamp(0.875rem, 1vw, 1.125rem);
+  --text-caption: 0.875rem;
+
+  /* Spacing Scale (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Radii & Shadows */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+  --shadow-card: 0 10px 30px -10px rgba(11, 31, 58, 0.16);
+  --shadow-pass: 0 16px 36px -8px rgba(48, 168, 255, 0.38);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 360ms;
+}

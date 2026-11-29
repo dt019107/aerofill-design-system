@@ -1,0 +1,23 @@
+{
+  "mode": "implement",
+  "objective": "Simplify all written copy across the AeroFill Figma Slides (1-23) and React components for effortless reader comprehension without altering visuals, colors, or design system tokens",
+  "acceptance_criteria": [
+    "All text nodes across Slides 1-23 are rewritten in clear, plain, jargon-free English",
+    "Zero visual images, colors, fonts, or layout structures are altered",
+    "React slide components (OpeningSlides.tsx, MarketSlides.tsx) match the simplified copy",
+    "npm run verify passes with VERDICT: PASS after final edit"
+  ],
+  "non_goals": [
+    "Do not change any images, vectors, colors, font families, or design system tokens",
+    "Do not modify App.tsx audience Figma Deck view"
+  ],
+  "risk": "low",
+  "budget": "balanced",
+  "allowed_write_scope": [
+    ".gravitas/sessions/simplify-copy/",
+    "src/components/slides/OpeningSlides.tsx",
+    "src/components/slides/MarketSlides.tsx",
+    "Figma:OUwk5euRoudGWR8ymE1XEd:TEXT_ONLY"
+  ],
+  "verification": "suite"
+}

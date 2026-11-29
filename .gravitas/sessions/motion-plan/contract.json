@@ -1,0 +1,18 @@
+{
+  "mode": "plan",
+  "objective": "Design a Gravitas-verified interactive animation plan (Framer Motion vs GSAP) for the AeroFill React presentation",
+  "acceptance_criteria": [
+    "Recommends the optimal animation library (Framer Motion vs GSAP) with clear rationale",
+    "Maps purposeful, GPU-only animations to specific AeroFill slides and interactive simulators",
+    "Includes prefers-reduced-motion, keyboard accessibility, and Gravitas verification gates"
+  ],
+  "non_goals": [
+    "Do not install packages or modify src/ files during planning mode"
+  ],
+  "risk": "low",
+  "budget": "balanced",
+  "allowed_write_scope": [
+    ".gravitas/sessions/motion-plan/"
+  ],
+  "verification": "targeted"
+}

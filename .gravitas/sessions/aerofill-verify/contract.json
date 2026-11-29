@@ -1,0 +1,22 @@
+{
+  "mode": "implement",
+  "objective": "Establish Gravitas task contract and deterministic verification suite for AeroFill Design System",
+  "acceptance_criteria": [
+    "TypeScript compiler (tsc -b) passes with 0 errors",
+    "Vite production build (vite build) succeeds and emits dist/index.html with relative ./assets/ paths",
+    "All 15 extracted Figma PNG assets exist and are non-empty in public/assets/",
+    "GitHub Pages workflow (.github/workflows/deploy.yml) is present"
+  ],
+  "non_goals": [
+    "Do not alter App.tsx audience Figma Deck view",
+    "Do not modify Figma Slides file OUwk5euRoudGWR8ymE1XEd"
+  ],
+  "risk": "low",
+  "budget": "balanced",
+  "allowed_write_scope": [
+    ".gravitas/",
+    "scripts/verify-aerofill.mjs",
+    "package.json"
+  ],
+  "verification": "suite"
+}

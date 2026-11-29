@@ -1,6 +1,9 @@
+import { motion } from 'motion/react';
 import { SlideShell } from '../ui/SlideShell';
 import { GhostFleetPlaneSvg } from '../ui/GhostFleetPlaneSvg';
 import { TimelineNodeBar, type TimelineItem } from '../ui/TimelineNodeBar';
+
+const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const MARKET_SCALE_ITEMS: TimelineItem[] = [
   {
@@ -91,21 +94,42 @@ export function Slide7GhostFleet() {
         <div className="split-grid__content ghost-slide__left">
           <h2 className="display-title display-title--navy ghost-slide__title">THE GHOST FLEET</h2>
           <dl className="ghost-kpi-grid">
-            {kpis.map((kpi) => (
-              <div key={kpi.label} className="ghost-kpi">
+            {kpis.map((kpi, idx) => (
+              <motion.div
+                key={kpi.label}
+                className="ghost-kpi"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.38, delay: idx * 0.08, ease: EASE_OUT_EXPO }}
+              >
                 <dt className={`ghost-kpi__value ${kpi.highlight ? 'ghost-kpi__value--blue' : ''}`}>
                   {kpi.value}
                 </dt>
                 <dd className={`ghost-kpi__label ${kpi.highlight ? 'ghost-kpi__label--blue' : ''}`}>
                   {kpi.label}
                 </dd>
-                <span className="ghost-kpi__bar" aria-hidden="true" />
-              </div>
+                <motion.span
+                  className="ghost-kpi__bar"
+                  aria-hidden="true"
+                  initial={{ scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.45, delay: 0.15 + idx * 0.08, ease: EASE_OUT_EXPO }}
+                  style={{ transformOrigin: 'left' }}
+                />
+              </motion.div>
             ))}
           </dl>
-          <div className="ghost-slide__diagram">
+          <motion.div
+            className="ghost-slide__diagram"
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.45, delay: 0.2, ease: EASE_OUT_EXPO }}
+          >
             <GhostFleetPlaneSvg />
-          </div>
+          </motion.div>
           <p className="ghost-slide__formula">
             166.95m annual passengers &divide; 86% load factor &rarr; 531k seats/day &rarr; 14% empty
           </p>
@@ -138,23 +162,35 @@ export function Slide8TwoProblems() {
           </div>
 
           <div className="two-problems-slide__columns">
-            <div className="two-problems-col">
+            <motion.div
+              className="two-problems-col"
+              initial={{ opacity: 0, x: -16 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.42, ease: EASE_OUT_EXPO }}
+            >
               <h3 className="two-problems-col__heading">The traveller needs access.</h3>
               <ul className="two-problems-col__list">
                 <li>Limited budget</li>
                 <li>A destination that matters</li>
                 <li>Some flexibility on departure</li>
               </ul>
-            </div>
+            </motion.div>
 
-            <div className="two-problems-col">
+            <motion.div
+              className="two-problems-col"
+              initial={{ opacity: 0, x: 16 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.42, delay: 0.12, ease: EASE_OUT_EXPO }}
+            >
               <h3 className="two-problems-col__heading">The airline needs control.</h3>
               <ul className="two-problems-col__list">
                 <li>Protect existing revenue</li>
                 <li>Meet operating deadlines</li>
                 <li>Avoid additional disruption</li>
               </ul>
-            </div>
+            </motion.div>
           </div>
 
           <div className="two-problems-slide__cutout">
@@ -219,20 +255,25 @@ export function Slide9Definition() {
             &ldquo;WHAT AEROFILL IS - AND IS NOT&rdquo;
           </h2>
           <p className="definition-slide__intro">
-            A product definition for a restricted standby concept. Understanding the boundaries is
-            essential before evaluating viability.
+            AeroFill is a last-minute standby ticket with clear rules. Here is what it includes
+            &mdash; and what it does not.
           </p>
           <ul className="definition-grid">
-            {boundaries.map((b) => (
-              <li
+            {boundaries.map((b, idx) => (
+              <motion.li
                 key={b.id}
                 className={`boundary-pill ${
                   b.tone === 'blue' ? 'boundary-pill--blue' : 'boundary-pill--muted'
                 }`}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.35, delay: idx * 0.07, ease: EASE_OUT_EXPO }}
+                whileHover={{ y: -2 }}
               >
                 <span aria-hidden="true">{b.symbol}</span>
                 <span>{b.text}</span>
-              </li>
+              </motion.li>
             ))}
           </ul>
         </div>
@@ -291,9 +332,9 @@ export function Slide11LoadFactors() {
             SEPT 2026
           </h2>
           <p className="load-factors-slide__subtitle">
-            Reported domestic load factors &mdash; September 2026.
+            Domestic airline seat occupancy &mdash; September 2026.
             <br />
-            Caution: load factor &ne; empty seats available for AeroFill release.
+            Note: Empty seats do not automatically mean seats ready for standby.
           </p>
           <TimelineNodeBar
             items={LOAD_FACTOR_ITEMS}
@@ -320,21 +361,33 @@ export function Slide12AddressableDemand() {
             FROM EMPTY CAPACITY TO ADDRESSABLE DEMAND
           </h2>
           <div className="demand-cards">
-            <article className="demand-card">
+            <motion.article
+              className="demand-card"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
+            >
               <p>
                 Not all empty seats are releasable. Operational constraints, route demand profiles,
                 customer readiness, and airport cut-offs each reduce the addressable pool at every
                 stage of the funnel.
               </p>
-            </article>
-            <article className="demand-card">
+            </motion.article>
+            <motion.article
+              className="demand-card"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.4, delay: 0.12, ease: EASE_OUT_EXPO }}
+            >
               <span className="demand-card__badge">RESEARCH INSIGHT</span>
               <p>
                 The 71,400 daily empty seats figure is an unverified ceiling &mdash; the actual
                 addressable market after these filters is materially smaller and must be estimated
                 through data access and pilot testing.
               </p>
-            </article>
+            </motion.article>
           </div>
         </div>
         <div className="demand-slide__panorama">

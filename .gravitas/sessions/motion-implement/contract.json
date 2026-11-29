@@ -1,0 +1,23 @@
+{
+  "mode": "implement",
+  "objective": "Implement Framer Motion interactive animations across AeroFill React slides with MotionConfig reducedMotion='user' and dual Scroll/Deck/Figma view",
+  "acceptance_criteria": [
+    "motion package installed and TypeScript types resolve cleanly",
+    "Root wrapped in <MotionConfig reducedMotion='user'>",
+    "Global flight-path progress bar, boarding pass tilt, timeline reveals, interactive A320neo cabin simulator, cannibalization toggle, ABHA audit simulator, and yield bar animations implemented using GPU-only transform/opacity",
+    "npm run verify passes with VERDICT: PASS after final edit"
+  ],
+  "non_goals": [
+    "Do not modify Figma Slides file OUwk5euRoudGWR8ymE1XEd",
+    "Do not change color tokens or font families"
+  ],
+  "risk": "low",
+  "budget": "balanced",
+  "allowed_write_scope": [
+    ".gravitas/sessions/motion-implement/",
+    "package.json",
+    "package-lock.json",
+    "src/"
+  ],
+  "verification": "suite"
+}
